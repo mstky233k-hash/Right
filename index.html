@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>信頼できる情報検索</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f4f7f9;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+    }
+    h1 {
+      font-size: 24px;
+      color: #1a365d;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 24px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 2px solid #cbd5e0;
+      border-radius: 8px;
+      box-sizing: border-box;
+      margin-bottom: 16px;
+    }
+    button {
+      background-color: #2b6cb0;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #2c5282;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>公的・学術 情報検索</h1>
+    <p>官公庁（.go.jp）と大学・研究機関（.ac.jp）のみを検索します</p>
+    <input type="text" id="searchInput" placeholder="調べたいキーワードを入力...">
+    <button onclick="searchTrusted()">信頼できる情報を検索</button>
+  </div>
+
+  <script>
+    function searchTrusted() {
+      const query = document.getElementById('searchInput').value;
+      if (!query) return;
+      // 公的機関(.go.jp)と大学(.ac.jp)に限定して検索する命令
+      const searchUrl = 'https://www.google.com/search?q=' + encodeURIComponent(query + ' site:go.jp OR site:ac.jp');
+      window.open(searchUrl, '_blank');
+    }
+  </script>
+</body>
+</html>
